@@ -1,6 +1,7 @@
 from database import get_connection
 
-with get_connection() as connection:
+
+def create_tables(connection):
     with connection.cursor() as cursor:
 
         cursor.execute("""
@@ -25,4 +26,9 @@ with get_connection() as connection:
             );
         """)
 
-print("Tables created successfully!")
+
+if __name__ == "__main__":
+    with get_connection() as connection:
+        create_tables(connection)
+
+    print("Tables created successfully!")
